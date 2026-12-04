@@ -23,7 +23,7 @@ The current palette and scale are placeholders and will change, which is why eve
 
 ## Checks
 
-- `cd Packages/GoalKit && swift test` and `cd Packages/DesignSystem && swift test`
+- `cd Packages/GoalKit && swift test`
 - `swiftlint lint --strict`
 - App build: see the README.
 - PR titles use conventional commit types (`feat:`, `fix:`, `docs:`, `ci:`, …); see `.github/pull_request_template.md`.

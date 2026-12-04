@@ -29,11 +29,10 @@ Command-line build:
 xcodebuild -project Tandem.xcodeproj -scheme Tandem -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
 ```
 
-Package tests (run on macOS):
+GoalKit tests (run on macOS):
 
 ```bash
 cd Packages/GoalKit && swift test
-cd Packages/DesignSystem && swift test
 ```
 
 ## Design system
@@ -48,4 +47,4 @@ swiftlint lint --strict
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It has four jobs: **SwiftLint**, **Build + test** (`swift build` / `swift test` on macOS for GoalKit and DesignSystem), **xcodebuild test** (both packages' tests on iPhone 17 simulators running iOS 26.2 and 26.5), and **xcodebuild** (builds the app and iMessage extension for the iOS Simulator). Xcode is pinned via `XCODE_VERSION` in the workflow.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It has four jobs: **SwiftLint**, **Build + test** (GoalKit `swift build` / `swift test` on macOS), **xcodebuild test** (GoalKit tests on iPhone 17 simulators running iOS 26.2 and 26.5), and **xcodebuild** (builds the app and iMessage extension, including DesignSystem, for the iOS Simulator). Xcode is pinned via `XCODE_VERSION` in the workflow.
