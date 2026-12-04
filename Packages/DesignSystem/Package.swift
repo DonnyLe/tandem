@@ -8,11 +8,9 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
     ],
     targets: [
-        // No test target on purpose. DesignSystem's tests live in the app's TandemTests
-        // target (#9): DesignSystem is UI code that only the app uses, its tests are
-        // small, and one app test target is less to maintain than a separate target
-        // plus its own CI jobs. GoalKit keeps its own tests because its logic runs
-        // fast with `swift test`, without building the app.
+        // No test target on purpose. DesignSystem is constants (colors, fonts, spacing)
+        // and simple views, which are checked by eye in DesignSystemGallery's previews.
+        // Add tests here if it gains real logic.
         .target(name: "DesignSystem"),
     ]
 )
