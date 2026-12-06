@@ -125,8 +125,8 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 - One ticket per branch, named `<issue number>-short-name` (e.g. `9-claude-md-mvvm`).
 - Commit messages and PR titles use conventional commit types: `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `refactor:`, `perf:`, `chore:`, `revert:`. CI checks PR titles.
 - PRs follow `.github/pull_request_template.md` and say `Closes #<issue>`.
-- Before pushing, run `scripts/check.sh` (lint + GoalKit tests). Run `scripts/check.sh --app` too when you change the app or its tests.
-- Claude Code runs these checks automatically through hooks in `.claude/settings.json`: SwiftLint after each Swift edit, and lint + tests before finishing a turn that changed Swift files.
+- Before pushing, run `make` (lint + GoalKit tests). Run `make check-app` too when you change the app or its tests.
+- After a large change (a new screen, a refactor across files, a GoalKit model change), run `make` before moving on, and fix what it reports. No need to run it after every small edit.
 
 ## Don't
 
@@ -139,6 +139,7 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 ## Commands
 
 ```bash
-scripts/check.sh          # SwiftLint (strict) + GoalKit tests
-scripts/check.sh --app    # also builds the app and runs TandemTests on a simulator
+make                # SwiftLint (strict) + GoalKit tests
+make check-app      # also builds the app and runs TandemTests on a simulator
+make lint           # or run one step: lint, test, test-app
 ```

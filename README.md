@@ -13,7 +13,7 @@ Tandem/                   iOS app (SwiftUI)
 MessagesExtension/        iMessage extension
 TandemTests/              App unit tests (view models)
 Packages/GoalKit/         Shared logic: models, progress, payloads
-scripts/                  check.sh (lint + tests) and the Claude Code hook
+Makefile                  Lint and test commands (see Checks)
 Config/                   iMessage extension Info.plist
 docs/SPEC.md              Product spec
 ```
@@ -30,10 +30,9 @@ docs/SPEC.md              Product spec
 ## Checks
 
 ```bash
-scripts/check.sh          # SwiftLint (strict) + GoalKit tests
-scripts/check.sh --app    # also builds the app and runs TandemTests on a simulator
+make                # SwiftLint (strict) + GoalKit tests
+make check-app      # also builds the app and runs TandemTests on a simulator
+make lint           # or run one step: lint, test, test-app
 ```
-
-Claude Code runs these automatically through the hooks in `.claude/settings.json`.
 
 CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`: SwiftLint, GoalKit tests on macOS and on iOS 26.2 and 26.5 simulators, and an app build that runs TandemTests. Xcode is pinned with `XCODE_VERSION` in the workflow.
