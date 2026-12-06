@@ -1,6 +1,7 @@
 included:
   - Tandem
   - MessagesExtension
+  - TandemTests
   - Packages/GoalKit/Sources
   - Packages/GoalKit/Tests
 

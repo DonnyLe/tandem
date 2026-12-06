@@ -6,3 +6,4 @@ build/
 .swiftpm/
 *.xcuserstate
 Packages/GoalKit/.build/
+.claude/settings.local.json

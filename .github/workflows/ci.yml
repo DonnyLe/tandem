@@ -71,7 +71,7 @@ jobs:
             test
 
   xcodebuild:
-    name: xcodebuild (iOS app + iMessage extension)
+    name: xcodebuild (app + iMessage extension, TandemTests)
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -80,16 +80,15 @@ jobs:
           xcode-version: ${{ env.XCODE_VERSION }}
       - name: Show toolchain
         run: xcodebuild -version
-      # Build only, so a generic destination is enough and doesn't depend on
-      # which simulators are installed. Device-specific runs are in ios-test.
-      - name: Build for iOS Simulator
+      # `test` builds the app and the iMessage extension (the app embeds it), then runs
+      # TandemTests. One OS is enough here; GoalKit's logic runs on two in ios-test.
+      - name: Build and run TandemTests
         run: |
           set -o pipefail
           xcodebuild \
             -project Tandem.xcodeproj \
             -scheme Tandem \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.5' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            test
