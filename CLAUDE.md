@@ -9,7 +9,7 @@ These are the rules for writing code in this repo. They will change as the proje
 - **App (`Tandem/`):** the screens, built with MVVM (below). Its unit tests are in `TandemTests/`.
 - **iMessage extension (`MessagesExtension/`):** compose and read cards in Messages. It reuses the app's shared code; keep extension-only code here.
 - **GoalKit (`Packages/GoalKit`):** shared logic for the app and the extension: models, business rules, store protocols, message payloads. No UI. Tested with `swift test`, which is fast and needs no simulator.
-- **DesignSystem (`Packages/DesignSystem`):** shared UI tokens for the app and the extension. For now only colors (`Palette`); fonts, spacing and components come later. Checked with its gallery previews, not tests.
+- **DesignSystem (`Packages/DesignSystem`):** shared UI tokens for the app and the extension. For now only colors (`Palette`). No app-specific names or logic. Checked with its gallery preview, not tests.
 
 If logic could be tested without UI, it belongs in GoalKit, not in a view model. Add to this list when you add a top-level folder or package.
 
@@ -106,17 +106,17 @@ struct HomeView: View {
 
 ## Design system (#5)
 
-> **Colors only so far.** `Palette` is in `Packages/DesignSystem`. Fonts, spacing, shape and components aren't built yet: until they are, follow the view rules above and keep those values easy to swap later.
+> **Colors only so far.** Fonts, spacing, shape and components aren't built yet: until they are, follow the view rules above and keep those values easy to swap later.
 
-The Figma file's Foundations page is the source of truth. All general UI uses `DesignSystem` tokens instead of hard-coded values:
+The Figma file's Foundations page is the source of truth. General UI uses `DesignSystem` instead of hard-coded values:
 
-- **Colors:** semantic tokens only, e.g. `Palette.textPrimary`, `Palette.accent`, `Palette.me`, `Palette.partner`. No raw hex or system colors like `.blue` in views. The raw values in `Primitive` are internal to the package.
-- **Naming:** each `Palette` name maps one-to-one to a Figma variable. Drop the slashes and camel-case the rest: `background/primary` → `backgroundPrimary`, `me/subtle` → `meSubtle`. Add or rename a color in Figma and the package in the same PR.
-- **Partner colors:** dusty rose is `me`, sage is `partner`. Don't use them for anything else (categories, status, buttons), so they always mean whose goal it is. Everything else is a warm neutral.
-- **No emoji in the UI.** The visual theme is a plant growing (progress grows from seed to bloom).
-- **New tokens** get an entry in `PaletteGallery`, checked in light and dark mode. The package has no unit tests; the gallery is the check.
+- **Colors:** use `Palette` (e.g. `Palette.cream`, `Palette.charcoal`, `Palette.rose`). No raw hex or system colors like `.blue` in views.
+- **Naming:** colors are named for how they look, not what the app uses them for. The design system knows nothing about the app: the app decides that rose means "me" and sage means "partner". Names match the Figma Palette variables exactly.
+- **Light mode only** for now. Dark mode ideas live in the Ideas section next to the Foundations page in Figma, not in code.
+- **No emoji in the UI.** The visual theme is a plant growing.
+- **New colors** go in Figma and `Palette` in the same PR, with an entry in `PaletteGallery`.
 
-Still to come, same rules once they exist: `Typography` on Dynamic Type (no `.font(.system(size:))`); `Spacing`, `Radius`, `Stroke` and elevation tokens (no numeric literals for padding, corner radius or shadows); and shared components (cards, progress, chips, button styles), which move into the package when they're generic and used 3+ times (see Views). A one-off, very specific view (e.g. a celebration animation) can build its own pieces but still uses tokens, with a short comment saying why.
+Still to come, same rules once they exist: Dynamic Type fonts (no `.font(.system(size:))`), spacing and corner radius tokens (no numeric literals for padding or radius), and shared components, which move into the package when they're generic and used 3+ times (see Views).
 
 ## Comments
 

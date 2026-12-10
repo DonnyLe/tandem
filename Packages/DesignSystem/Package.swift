@@ -9,8 +9,7 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
     ],
     targets: [
-        // No test target on purpose: the package is color constants, checked by eye in
-        // PaletteGallery's light and dark previews. Add tests if it gains real logic.
+        // No tests: it's color constants, checked by eye in PaletteGallery's preview.
         .target(name: "DesignSystem"),
     ]
 )
