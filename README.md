@@ -13,7 +13,7 @@ Tandem/                   iOS app (SwiftUI)
 MessagesExtension/        iMessage extension
 TandemTests/              App unit tests (view models)
 Packages/GoalKit/         Shared logic: models, progress, payloads
-Packages/DesignSystem/    Shared UI tokens (colors so far)
+Packages/DesignSystem/    Shared UI tokens: colors, spacing, corner radius
 Makefile                  Lint and test commands (see Checks)
 Config/                   iMessage extension Info.plist
 docs/SPEC.md              Product spec
