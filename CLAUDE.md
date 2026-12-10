@@ -114,7 +114,7 @@ The Figma file's Foundations page is the source of truth. General UI uses `Desig
 - **Naming:** colors are named for how they look, not what the app uses them for. The design system knows nothing about the app: the app decides that rose means "me" and sage means "partner". Names match the Figma Palette variables exactly.
 - **Spacing and shape:** `Spacing` (`xxs` 2 to `xxl` 32, on a 4 pt grid) for padding and stack spacing, `Radius` (`sm` 8 to `xl` 24) for corners, and `Capsule()` for pills. No numeric literals for padding, spacing or corner radius.
 - **Light mode only** for now. Dark mode ideas live in the Ideas section next to the Foundations page in Figma, not in code.
-- **No emoji in the UI.** The visual theme is a plant growing.
+- **No emoji in the UI.**
 - **New tokens** go in Figma and the package in the same PR, with an entry in `DesignSystemGallery`.
 
 Still to come, same rules once they exist: Dynamic Type fonts (no `.font(.system(size:))`) and shared components, which move into the package when they're generic and used 3+ times (see Views).
