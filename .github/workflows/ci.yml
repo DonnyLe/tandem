@@ -42,6 +42,10 @@ jobs:
       - name: Test
         working-directory: Packages/GoalKit
         run: swift test
+      # Not linked into the app yet, so the app build below doesn't compile it.
+      - name: Build DesignSystem
+        working-directory: Packages/DesignSystem
+        run: swift build
 
   ios-test:
     name: xcodebuild test (GoalKit, iOS ${{ matrix.os }})

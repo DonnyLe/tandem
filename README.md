@@ -13,6 +13,7 @@ Tandem/                   iOS app (SwiftUI)
 MessagesExtension/        iMessage extension
 TandemTests/              App unit tests (view models)
 Packages/GoalKit/         Shared logic: models, progress, payloads
+Packages/DesignSystem/    Shared UI tokens (colors so far)
 Makefile                  Lint and test commands (see Checks)
 Config/                   iMessage extension Info.plist
 docs/SPEC.md              Product spec
@@ -30,7 +31,7 @@ docs/SPEC.md              Product spec
 ## Checks
 
 ```bash
-make                # SwiftLint (strict) + GoalKit tests
+make                # SwiftLint (strict) + GoalKit tests + DesignSystem build
 make check-app      # also builds the app and runs TandemTests on a simulator
 make lint           # or run one step: lint, test, test-app
 ```

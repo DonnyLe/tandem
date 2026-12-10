@@ -9,6 +9,7 @@ These are the rules for writing code in this repo. They will change as the proje
 - **App (`Tandem/`):** the screens, built with MVVM (below). Its unit tests are in `TandemTests/`.
 - **iMessage extension (`MessagesExtension/`):** compose and read cards in Messages. It reuses the app's shared code; keep extension-only code here.
 - **GoalKit (`Packages/GoalKit`):** shared logic for the app and the extension: models, business rules, store protocols, message payloads. No UI. Tested with `swift test`, which is fast and needs no simulator.
+- **DesignSystem (`Packages/DesignSystem`):** shared UI tokens for the app and the extension. For now only colors (`Palette`); fonts, spacing and components come later. Checked with its gallery previews, not tests.
 
 If logic could be tested without UI, it belongs in GoalKit, not in a view model. Add to this list when you add a top-level folder or package.
 
@@ -103,18 +104,19 @@ struct HomeView: View {
 - View models are tested in `TandemTests` with mock stores: call an intent method, then check `state`.
 - Use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 
-## Design system (to be implemented, #5)
+## Design system (#5)
 
-> **Not built yet.** The package is in progress in #5 (draft PR #8). Until it lands, follow the view rules above and keep values easy to swap later. Once it merges, remove this note and these rules apply.
+> **Colors only so far.** `Palette` is in `Packages/DesignSystem`. Fonts, spacing, shape and components aren't built yet: until they are, follow the view rules above and keep those values easy to swap later.
 
-All general UI will use `DesignSystem` tokens and components instead of hard-coded values:
+The Figma file's Foundations page is the source of truth. All general UI uses `DesignSystem` tokens instead of hard-coded values:
 
-- **Colors:** semantic tokens (`Palette.textPrimary`, `Palette.accent`, `Palette.me`, `Palette.partner`) and category colors. No raw hex or system colors like `.blue` in views; `Color(hex:)` only for user data such as a category's stored `color_hex`.
-- **Fonts:** `Typography` styles built on Dynamic Type. No `.font(.system(size:))`.
-- **Spacing and shape:** `Spacing`, `Radius`, `Stroke` and elevation tokens. No numeric literals for padding, stack spacing, corner radius or shadows.
-- **Components:** shared pieces (cards, progress rings and bars, chips, section headers, button styles) live in the package. A piece moves there when it's generic and used 3+ times (see Views).
-- **New tokens and components** get an entry in the gallery preview, checked in light and dark mode. The package has no unit tests; the gallery is the check.
-- **Exception:** a one-off, very specific view (e.g. a custom celebration animation or a chart) can build its own pieces, but still uses tokens for color, type and spacing. Add a short comment saying why it doesn't use a shared component.
+- **Colors:** semantic tokens only, e.g. `Palette.textPrimary`, `Palette.accent`, `Palette.me`, `Palette.partner`. No raw hex or system colors like `.blue` in views. The raw values in `Primitive` are internal to the package.
+- **Naming:** each `Palette` name maps one-to-one to a Figma variable. Drop the slashes and camel-case the rest: `background/primary` → `backgroundPrimary`, `me/subtle` → `meSubtle`. Add or rename a color in Figma and the package in the same PR.
+- **Partner colors:** dusty rose is `me`, sage is `partner`. Don't use them for anything else (categories, status, buttons), so they always mean whose goal it is. Everything else is a warm neutral.
+- **No emoji in the UI.** The visual theme is a plant growing (progress grows from seed to bloom).
+- **New tokens** get an entry in `PaletteGallery`, checked in light and dark mode. The package has no unit tests; the gallery is the check.
+
+Still to come, same rules once they exist: `Typography` on Dynamic Type (no `.font(.system(size:))`); `Spacing`, `Radius`, `Stroke` and elevation tokens (no numeric literals for padding, corner radius or shadows); and shared components (cards, progress, chips, button styles), which move into the package when they're generic and used 3+ times (see Views). A one-off, very specific view (e.g. a celebration animation) can build its own pieces but still uses tokens, with a short comment saying why.
 
 ## Comments
 
@@ -125,7 +127,8 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 - One ticket per branch, named `<issue number>-short-name` (e.g. `9-claude-md-mvvm`).
 - Commit messages and PR titles use conventional commit types: `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `refactor:`, `perf:`, `chore:`, `revert:`. CI checks PR titles.
 - PRs follow `.github/pull_request_template.md` and say `Closes #<issue>`.
-- Before pushing, run `make` (lint + GoalKit tests). Run `make check-app` too when you change the app or its tests.
+- Don't add yourself (Claude or any AI tool) as a contributor: no `Co-Authored-By` trailers in commits and no "Generated with" lines in PR descriptions. Commits are authored by the person who opened the branch.
+- Before pushing, run `make` (lint, GoalKit tests, DesignSystem build). Run `make check-app` too when you change the app or its tests.
 - After a large change (a new screen, a refactor across files, a GoalKit model change), run `make` before moving on, and fix what it reports. No need to run it after every small edit.
 
 ## Don't
@@ -139,7 +142,7 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 ## Commands
 
 ```bash
-make                # SwiftLint (strict) + GoalKit tests
+make                # SwiftLint (strict) + GoalKit tests + DesignSystem build
 make check-app      # also builds the app and runs TandemTests on a simulator
-make lint           # or run one step: lint, test, test-app
+make lint           # or run one step: lint, test, build-design-system, test-app
 ```
