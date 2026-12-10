@@ -4,10 +4,12 @@ included:
   - TandemTests
   - Packages/GoalKit/Sources
   - Packages/GoalKit/Tests
+  - Packages/DesignSystem/Sources
 
 excluded:
   - build
   - Packages/GoalKit/.build
+  - Packages/DesignSystem/.build
 
 disabled_rules:
   - todo
