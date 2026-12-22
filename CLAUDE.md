@@ -10,6 +10,7 @@ These are the rules for writing code in this repo. They will change as the proje
 - **iMessage extension (`MessagesExtension/`):** compose and read cards in Messages. It reuses the app's shared code; keep extension-only code here.
 - **GoalKit (`Packages/GoalKit`):** shared logic for the app and the extension: models, business rules, store protocols, message payloads. No UI. Tested with `swift test`, which is fast and needs no simulator.
 - **DesignSystem (`Packages/DesignSystem`):** shared UI tokens for the app and the extension. For now colors (`Palette`), `Spacing` and `Radius`. No app-specific names or logic. Checked with its gallery preview, not tests.
+- **Backend (`backend/`):** the Go HTTP API the app syncs with: accounts, pairing, shared data, push. Its own Go module; `go test ./...` from `backend/`. See `backend/README.md`.
 
 If logic could be tested without UI, it belongs in GoalKit, not in a view model. Add to this list when you add a top-level folder or package.
 
