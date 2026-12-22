@@ -1,4 +1,3 @@
-// Package config reads the server's settings from environment variables.
 package config
 
 import (
@@ -7,17 +6,12 @@ import (
 	"strconv"
 )
 
-// Config holds everything the server needs to start.
 type Config struct {
-	// Port is the TCP port the HTTP server listens on.
-	Port int
-	// LogLevel is the minimum level that gets logged.
+	Port     int
 	LogLevel slog.Level
 }
 
-// Load reads the config through getenv (os.Getenv in production, a map in
-// tests) and returns an error for any value it can't use, so the server
-// fails at startup instead of on the first request.
+// Load takes getenv so tests can pass a map instead of the real environment.
 func Load(getenv func(string) string) (Config, error) {
 	cfg := Config{Port: 8080, LogLevel: slog.LevelInfo}
 

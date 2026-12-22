@@ -1,4 +1,3 @@
-// Command api runs Tandem's HTTP API.
 package main
 
 import (
@@ -16,9 +15,7 @@ import (
 	"github.com/DonnyLe/tandem/backend/internal/server"
 )
 
-// shutdownTimeout is how long in-flight requests get to finish after a stop
-// signal. Hosts usually wait about 10 seconds before killing the process, so
-// this stays under that.
+// Hosts wait about 10 seconds after SIGTERM before killing the process.
 const shutdownTimeout = 8 * time.Second
 
 func main() {
@@ -34,7 +31,6 @@ func run() error {
 		return fmt.Errorf("load config: %w", err)
 	}
 
-	// JSON logs, since hosts like Fly.io and Railway parse them into fields.
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: cfg.LogLevel}))
 
 	srv := &http.Server{
@@ -43,7 +39,6 @@ func run() error {
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	// Stop on Ctrl-C locally and on SIGTERM, which hosts send before a redeploy.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
