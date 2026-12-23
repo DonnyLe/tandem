@@ -24,9 +24,10 @@ Stop it with Ctrl-C; in-flight requests get a few seconds to finish.
 ## Test it
 
 ```bash
-go vet ./...
-go test ./...
+make backend   # from the repo root: gofmt, go vet, go mod tidy check, go test
 ```
+
+CI runs the same checks, plus the race detector, on every PR that touches `backend/`.
 
 ## Settings
 
