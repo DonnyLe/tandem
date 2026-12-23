@@ -27,7 +27,7 @@ jobs:
           go-version-file: backend/go.mod
           # No go.sum until the first dependency (#37); turn caching on then.
           cache: false
-      - uses: golangci/golangci-lint-action@v10
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.16.0
           install-only: true
