@@ -4,7 +4,7 @@ Tandem's HTTP API, written in Go. The iOS app talks to it for everything two par
 
 ## Run it
 
-Needs Go 1.27 or newer (`go version`).
+Needs Go 1.27 or newer (`go version`), and golangci-lint for `make backend` (`brew install golangci-lint`).
 
 ```bash
 cd backend
@@ -24,7 +24,7 @@ Stop it with Ctrl-C; in-flight requests get a few seconds to finish.
 ## Test it
 
 ```bash
-make backend   # from the repo root: gofmt, go vet, go mod tidy check, go test
+make backend   # from the repo root: golangci-lint, go mod tidy check, go test
 ```
 
 CI runs the same checks, plus the race detector, on every PR that touches `backend/`.

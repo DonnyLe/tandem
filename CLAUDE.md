@@ -114,7 +114,7 @@ struct HomeView: View {
 - Config comes from environment variables through `internal/config`; nothing else reads `os.Getenv`.
 - Code under `internal/` unless something outside the module needs it.
 - Tests are table-driven and live next to the code (`foo_test.go`). Handlers are tested with `httptest`.
-- `gofmt` formatting, enforced by `make backend-lint`.
+- `gofmt` formatting and golangci-lint's standard linters, enforced by `make backend-lint` (config in `backend/.golangci.yml`).
 
 ## Design system (#5)
 
@@ -158,6 +158,6 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 make                # SwiftLint (strict) + GoalKit tests + DesignSystem build
 make check-app      # also builds the app and runs TandemTests on a simulator
 make lint           # or run one step: lint, test, build-design-system, test-app
-make backend        # Go backend: gofmt, go vet, go mod tidy check, go test
+make backend        # Go backend: golangci-lint, go mod tidy check, go test
 make backend-run    # run the API locally, loading backend/.env if it exists
 ```

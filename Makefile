@@ -1,5 +1,5 @@
 # Repo checks. `make` runs lint + GoalKit tests + a DesignSystem build; `make check-app` also builds the app and runs TandemTests.
-# `make backend` checks the Go backend. It's separate so `make` doesn't need Go installed.
+# `make backend` checks the Go backend (golangci-lint, go.mod tidiness, tests). It's separate so `make` doesn't need Go installed.
 # Add -k (e.g. `make -k check`) to keep going after a failure and see every problem at once.
 .PHONY: check check-app lint test build-design-system test-app backend backend-lint backend-test backend-run
 .DEFAULT_GOAL := check
@@ -33,9 +33,8 @@ test-app:
 backend: backend-lint backend-test
 
 backend-lint:
-	@command -v go >/dev/null || { echo "Go isn't installed. Install it with: brew install go" >&2; exit 1; }
-	@cd backend && test -z "$$(gofmt -l .)" || { echo "Run gofmt -w on:" >&2; gofmt -l . >&2; exit 1; }
-	cd backend && go vet ./...
+	@command -v golangci-lint >/dev/null || { echo "golangci-lint isn't installed. Install it with: brew install golangci-lint" >&2; exit 1; }
+	cd backend && golangci-lint run ./...
 	cd backend && go mod tidy -diff
 
 backend-test:

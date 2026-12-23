@@ -4,9 +4,9 @@ name: Backend
 on:
   push:
     branches: [main]
-    paths: ['backend/**', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'api/**', 'Makefile', '.github/workflows/backend.yml']
   pull_request:
-    paths: ['backend/**', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'api/**', 'Makefile', '.github/workflows/backend.yml']
   workflow_dispatch:
 
 concurrency:
@@ -27,6 +27,10 @@ jobs:
           go-version-file: backend/go.mod
           # No go.sum until the first dependency (#37); turn caching on then.
           cache: false
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.16.0
+          install-only: true
       - name: Lint
         run: make -C .. backend-lint
       - name: Test
