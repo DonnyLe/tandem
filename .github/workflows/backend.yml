@@ -1,0 +1,33 @@
+name: Backend
+
+# Its own workflow so the path filter skips it on Swift-only PRs.
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Go vet + test (backend)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          # No go.sum until the first dependency (#37); turn caching on then.
+          cache: false
+      - name: Lint
+        run: make -C .. backend-lint
+      - name: Test
+        run: go test -race ./...
