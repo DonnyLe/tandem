@@ -10,6 +10,7 @@ These are the rules for writing code in this repo. They will change as the proje
 - **iMessage extension (`MessagesExtension/`):** compose and read cards in Messages. It reuses the app's shared code; keep extension-only code here.
 - **GoalKit (`Packages/GoalKit`):** shared logic for the app and the extension: models, business rules, store protocols, message payloads. No UI. Tested with `swift test`, which is fast and needs no simulator.
 - **DesignSystem (`Packages/DesignSystem`):** shared UI tokens for the app and the extension. For now colors (`Palette`), `Spacing` and `Radius`. No app-specific names or logic. Checked with its gallery preview, not tests.
+- **Backend (`backend/`):** the Go HTTP API the app syncs with: accounts, pairing, shared data, push. Its own Go module; `go test ./...` from `backend/`. See `backend/README.md`.
 
 If logic could be tested without UI, it belongs in GoalKit, not in a view model. Add to this list when you add a top-level folder or package.
 
@@ -104,6 +105,17 @@ struct HomeView: View {
 - View models are tested in `TandemTests` with mock stores: call an intent method, then check `state`.
 - Use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 
+## Go conventions (backend)
+
+- Standard library first. A new module in `go.mod` counts as a dependency: agree on it first (#35).
+- Functions that do I/O take `ctx context.Context` as their first parameter and pass it on.
+- Wrap errors with context: `fmt.Errorf("load goals: %w", err)`. Log or return an error, not both.
+- No package-level mutable state. Pass dependencies (logger, database, config) in through constructors, so tests can swap them.
+- Only `internal/config` reads environment variables.
+- Code under `internal/` unless something outside the module needs it.
+- Tests are table-driven and live next to the code (`foo_test.go`). Handlers are tested with `httptest`.
+- `gofmt` formatting and golangci-lint's standard linters, enforced by `make backend-lint` (config in `backend/.golangci.yml`).
+
 ## Design system (#5)
 
 > **Colors, spacing and corner radius so far.** Fonts and components aren't built yet: until they are, follow the view rules above and keep those values easy to swap later.
@@ -129,7 +141,7 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 - Commit messages and PR titles use conventional commit types: `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `refactor:`, `perf:`, `chore:`, `revert:`. CI checks PR titles.
 - PRs follow `.github/pull_request_template.md` and say `Closes #<issue>`.
 - Don't add yourself (Claude or any AI tool) as a contributor: no `Co-Authored-By` trailers in commits and no "Generated with" lines in PR descriptions. Commits are authored by the person who opened the branch.
-- Before pushing, run `make` (lint, GoalKit tests, DesignSystem build). Run `make check-app` too when you change the app or its tests.
+- Before pushing, run `make` (lint, GoalKit tests, DesignSystem build). Run `make check-app` too when you change the app or its tests, and `make backend` when you change `backend/`.
 - After a large change (a new screen, a refactor across files, a GoalKit model change), run `make` before moving on, and fix what it reports. No need to run it after every small edit.
 
 ## Don't
@@ -146,4 +158,6 @@ Explain non-obvious decisions in a comment next to the code they affect: why som
 make                # SwiftLint (strict) + GoalKit tests + DesignSystem build
 make check-app      # also builds the app and runs TandemTests on a simulator
 make lint           # or run one step: lint, test, build-design-system, test-app
+make backend        # Go backend: golangci-lint, go mod tidy check, go test
+make backend-run    # run the API locally, loading backend/.env if it exists
 ```

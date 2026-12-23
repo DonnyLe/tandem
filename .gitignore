@@ -7,3 +7,6 @@ build/
 *.xcuserstate
 Packages/GoalKit/.build/
 .claude/settings.local.json
+
+# Backend secrets and local config
+.env
