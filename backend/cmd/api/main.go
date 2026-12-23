@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -33,8 +34,12 @@ func run() error {
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: cfg.LogLevel}))
 
+	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", cfg.Port))
+	if err != nil {
+		return fmt.Errorf("listen: %w", err)
+	}
+
 	srv := &http.Server{
-		Addr:              fmt.Sprintf(":%d", cfg.Port),
 		Handler:           server.New(logger),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
@@ -45,7 +50,7 @@ func run() error {
 	serveErr := make(chan error, 1)
 	go func() {
 		logger.Info("listening", "port", cfg.Port)
-		serveErr <- srv.ListenAndServe()
+		serveErr <- srv.Serve(ln)
 	}()
 
 	select {
@@ -53,6 +58,8 @@ func run() error {
 		return fmt.Errorf("serve: %w", err)
 	case <-ctx.Done():
 	}
+	// Stop catching signals so a second Ctrl-C kills the process right away.
+	stop()
 
 	logger.Info("shutting down")
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
