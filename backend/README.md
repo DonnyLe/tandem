@@ -4,7 +4,7 @@ Tandem's HTTP API, written in Go. The iOS app talks to it for everything two par
 
 ## Run it
 
-Needs Go 1.27 or newer (`go version`), and golangci-lint for `make backend` (`brew install golangci-lint`).
+Needs Go 1.27 or newer (`go version`), and golangci-lint v2.16.0, same as CI, for `make backend`.
 
 ```bash
 cd backend

@@ -111,7 +111,7 @@ struct HomeView: View {
 - Functions that do I/O take `ctx context.Context` as their first parameter and pass it on.
 - Wrap errors with context: `fmt.Errorf("load goals: %w", err)`. Log or return an error, not both.
 - No package-level mutable state. Pass dependencies (logger, database, config) in through constructors, so tests can swap them.
-- Config comes from environment variables through `internal/config`; nothing else reads `os.Getenv`.
+- Only `internal/config` reads environment variables.
 - Code under `internal/` unless something outside the module needs it.
 - Tests are table-driven and live next to the code (`foo_test.go`). Handlers are tested with `httptest`.
 - `gofmt` formatting and golangci-lint's standard linters, enforced by `make backend-lint` (config in `backend/.golangci.yml`).
