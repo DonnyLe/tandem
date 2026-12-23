@@ -1,0 +1,30 @@
+name: Retry Mac jobs
+
+# GitHub sometimes cancels macOS jobs when no runner is free. Re-run only those.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Re-run jobs that never got a runner
+        run: |
+          for id in $(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" -q '.jobs[] | select(.conclusion == "cancelled" or .conclusion == "failure") | .id'); do
+            if gh api "repos/$REPO/check-runs/$id/annotations" -q '.[].message' | grep -q 'not acquired by Runner'; then
+              gh run rerun "$RUN_ID" --repo "$REPO" --failed
+              exit 0
+            fi
+          done
+          echo "No runner shortage; nothing to re-run."

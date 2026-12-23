@@ -1,9 +1,12 @@
 name: CI
 
+# Skip on changes that can't affect the Swift build.
 on:
   push:
     branches: [main]
+    paths-ignore: ['backend/**', '.github/workflows/backend.yml', '**.md']
   pull_request:
+    paths-ignore: ['backend/**', '.github/workflows/backend.yml', '**.md']
   workflow_dispatch:
 
 concurrency:
